@@ -5,78 +5,199 @@
 
 body {
     margin: 0;
-    font-family: sans-serif;
-    background-color: #f0f4f8;
-    color: #333;
-    text-align: center;
+    min-height: 100vh;
+    font-family: "Noto Sans JP", sans-serif;
+    background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+    color: #1e293b;
 }
 
 header {
-    background: linear-gradient(135deg, #2563eb, #60a5fa);
-    color: white;
-    padding: 80px 20px;
+    text-align: center;
+    padding: 35px 20px 10px;
 }
 
 header h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
+    color: #1e40af;
+    font-size: 28px;
+    margin: 0;
 }
 
-header p {
+/* ログイン画面・マイページ共通 */
+.login,
+.mypage {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    margin: 45px auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(30, 64, 175, 0.12);
+}
+
+.login h2,
+.mypage h2 {
+    text-align: center;
+    color: #2563eb;
+    font-size: 25px;
+    margin: 0 0 30px;
+    letter-spacing: 2px;
+}
+
+.login label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 22px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background-color: #f8fafc;
+    font-size: 15px;
+}
+
+.login input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* パスワード入力欄 */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 50px;
+}
+
+/* パスワード表示ボタン */
+#togglePassword {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    margin: 0;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
     font-size: 18px;
 }
 
-main {
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 20px;
+#togglePassword:hover {
+    background: transparent;
 }
 
-section {
-    background-color: white;
-    padding: 35px;
-    margin-bottom: 25px;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+/* ボタン共通 */
+.login button,
+.mypage button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-h2 {
-    color: #2563eb;
-}
-
-button {
+/* ログイン */
+.login button[type="submit"] {
     background-color: #2563eb;
     color: white;
-    border: none;
-    padding: 15px 30px;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
 }
 
-button:hover {
+.login button[type="submit"]:hover {
     background-color: #1d4ed8;
 }
 
-#message {
-    font-weight: bold;
+/* 新規登録 */
+#registerButton {
+    background-color: #e0e7ff;
+    color: #1d4ed8;
+}
+
+#registerButton:hover {
+    background-color: #c7d2fe;
+}
+
+/* マイページ */
+.welcome {
+    text-align: center;
+    padding: 25px 15px;
+    background-color: #eff6ff;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.welcome h3 {
     color: #2563eb;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+.welcome p {
+    margin-bottom: 0;
+    color: #475569;
+}
+
+.userInfo {
+    padding: 15px;
+    background-color: #f8fafc;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.userInfo p:first-child {
+    font-size: 13px;
+    color: #64748b;
+}
+
+#userEmail {
+    font-weight: bold;
+    color: #1e40af;
+    overflow-wrap: anywhere;
+}
+
+#mypageArea button {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+#mypageArea button:hover {
+    background-color: #cbd5e1;
+}
+
+/* メッセージ */
+#loginMessage {
+    text-align: center;
     margin-top: 20px;
+    color: #16a34a;
+    font-weight: bold;
 }
 
-footer {
-    background-color: #1e293b;
-    color: white;
-    padding: 20px;
-    margin-top: 50px;
+/* hidden属性を確実に反映 */
+[hidden] {
+    display: none !important;
 }
 
-@media (max-width: 600px) {
+/* スマートフォン対応 */
+@media (max-width: 480px) {
     header h1 {
-        font-size: 26px;
+        font-size: 22px;
     }
 
-    section {
-        padding: 25px 15px;
+    .login,
+    .mypage {
+        padding: 25px 20px;
+        margin-top: 30px;
     }
 }

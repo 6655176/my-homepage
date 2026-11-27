@@ -6,32 +6,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Homepage</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 <body>
 
     <header>
-<h1>Welcome to My Homepage!</h1>        <p>私のホームページへようこそ！</p>
+        <h1>Welcome to My Homepage!</h1>
     </header>
 
     <main>
-        <section class="profile">
-            <h2>PROFILE</h2>
-            <p>ここに自己紹介を書いていきます。</p>
+
+        <!-- ログイン画面 -->
+        <section class="login" id="loginArea">
+            <h2>LOGIN</h2>
+
+            <form id="loginForm">
+                <label for="email">メールアドレス</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="メールアドレスを入力"
+                    required
+                >
+
+                <label for="password">パスワード</label>
+
+                <!-- パスワード入力欄と表示ボタン -->
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="パスワードを入力"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        aria-label="パスワードを表示"
+                    >👁</button>
+                </div>
+
+                <button type="submit">ログイン</button>
+                <button type="button" id="registerButton">新規登録</button>
+            </form>
+
+            <p id="loginMessage"></p>
         </section>
 
-        <section class="about">
-            <h2>ABOUT</h2>
-            <p>私の好きなことや趣味を紹介します。</p>
+        <!-- マイページ -->
+        <section class="mypage" id="mypageArea" hidden>
+            <h2>MY PAGE</h2>
+
+            <div class="welcome">
+                <h3>ログイン成功！</h3>
+                <p>ようこそ、マイページへ！</p>
+            </div>
+
+            <div class="userInfo">
+                <p>ログイン中のメールアドレス</p>
+                <p id="userEmail"></p>
+            </div>
+
+            <button type="button" id="logoutButton">
+                ログアウト
+            </button>
         </section>
 
-        <button id="messageButton">クリックしてね！</button>
-        <p id="message"></p>
     </main>
 
-    <footer>
-        <p>&copy; 2026 My Homepage</p>
-    </footer>
+    <script type="module" src="script.js"></script>
 
 </body>
 </html>
