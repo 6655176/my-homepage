@@ -43,6 +43,41 @@ header h1 {
     letter-spacing: 2px;
 }
 
+/* ログイン切り替え */
+.login-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding: 5px;
+    background-color: #eff6ff;
+    border-radius: 10px;
+}
+
+.login-tabs button {
+    flex: 1;
+    padding: 12px 5px;
+    margin: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-tabs button.active {
+    background-color: #2563eb;
+    color: white;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+}
+
+.login-tabs button:hover:not(.active) {
+    background-color: #dbeafe;
+}
+
+/* 入力欄 */
 .login label {
     display: block;
     margin-bottom: 8px;
@@ -64,6 +99,12 @@ header h1 {
     outline: none;
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* 無効な入力欄 */
+.login input:disabled {
+    background-color: #e2e8f0;
+    cursor: not-allowed;
 }
 
 /* パスワード入力欄 */
@@ -95,8 +136,8 @@ header h1 {
     background: transparent;
 }
 
-/* ボタン共通 */
-.login button,
+/* ログイン・新規登録ボタン */
+#loginForm > button,
 .mypage button {
     width: 100%;
     padding: 14px;
@@ -127,6 +168,17 @@ header h1 {
 
 #registerButton:hover {
     background-color: #c7d2fe;
+}
+
+/* 電話番号認証の準備中表示 */
+.coming-soon {
+    text-align: center;
+    padding: 15px 10px;
+    margin-top: 5px;
+    background-color: #eff6ff;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 14px;
 }
 
 /* マイページ */

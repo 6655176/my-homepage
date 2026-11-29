@@ -35,9 +35,38 @@ const logoutButton = document.getElementById("logoutButton");
 const loginMessage = document.getElementById("loginMessage");
 const userEmail = document.getElementById("userEmail");
 
-// パスワード表示・非表示の要素を取得
+// ログイン方法の切り替え要素
+const emailTab = document.getElementById("emailTab");
+const phoneTab = document.getElementById("phoneTab");
+
+const emailLoginArea = document.getElementById("emailLoginArea");
+const phoneLoginArea = document.getElementById("phoneLoginArea");
+
+// パスワード表示・非表示の要素
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
+
+// メールアドレス画面を表示
+emailTab.addEventListener("click", function() {
+    emailTab.classList.add("active");
+    phoneTab.classList.remove("active");
+
+    emailLoginArea.hidden = false;
+    phoneLoginArea.hidden = true;
+
+    loginMessage.textContent = "";
+});
+
+// 電話番号画面を表示
+phoneTab.addEventListener("click", function() {
+    phoneTab.classList.add("active");
+    emailTab.classList.remove("active");
+
+    phoneLoginArea.hidden = false;
+    emailLoginArea.hidden = true;
+
+    loginMessage.textContent = "";
+});
 
 // パスワードの表示・非表示
 togglePassword.addEventListener("click", function() {
@@ -55,7 +84,7 @@ togglePassword.addEventListener("click", function() {
 // 入力内容を取得
 function getInputValues() {
     return {
-        email: document.getElementById("email").value,
+        email: document.getElementById("email").value.trim(),
         password: passwordInput.value
     };
 }
@@ -101,7 +130,7 @@ onAuthStateChanged(auth, function(user) {
         loginArea.hidden = true;
         mypageArea.hidden = false;
 
-        userEmail.textContent = user.email;
+        userEmail.textContent = user.email || "メールアドレス未登録";
     } else {
         // ログアウト中ならログイン画面を表示
         loginArea.hidden = false;
