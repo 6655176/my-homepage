@@ -17,89 +17,145 @@
 
         <!-- ログイン画面 -->
         <section class="login" id="loginArea">
-            <h2>LOGIN</h2>
 
-            <!-- ログイン方法の切り替え -->
-            <div
-                class="login-tabs"
-                style="display: flex; flex-direction: row; gap: 8px; margin-bottom: 28px; padding: 5px; background: #eff6ff; border-radius: 10px;"
-            >
-                <button
-                    type="button"
-                    id="emailTab"
-                    class="active"
-                    style="flex: 1 1 0; width: 50%; min-width: 0; margin: 0; padding: 12px 5px;"
-                >
-                    メールアドレス
-                </button>
+            <div id="loginScreen">
 
-                <button
-                    type="button"
-                    id="phoneTab"
-                    style="flex: 1 1 0; width: 50%; min-width: 0; margin: 0; padding: 12px 5px;"
-                >
-                    電話番号
-                </button>
+                <h2>LOGIN</h2>
+
+                <!-- ログイン方法の切り替え -->
+                <div class="login-tabs"
+                    style="display:flex; gap:8px; margin-bottom:28px; padding:5px; background:#eff6ff; border-radius:10px;">
+
+                    <button type="button" id="emailTab" class="active"
+                        style="flex:1; width:50%; margin:0; padding:12px 5px;">
+                        メールアドレス
+                    </button>
+
+                    <button type="button" id="phoneTab"
+                        style="flex:1; width:50%; margin:0; padding:12px 5px;">
+                        電話番号
+                    </button>
+
+                </div>
+
+                <!-- メールアドレスログイン -->
+                <div id="emailLoginArea">
+
+                    <form id="loginForm">
+
+                        <label for="email">メールアドレス</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="メールアドレスを入力"
+                            required
+                        >
+
+                        <label for="password">パスワード</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="パスワードを入力"
+                                required
+                            >
+
+                            <button type="button" id="togglePassword"
+                                aria-label="パスワードを表示">
+                                👁
+                            </button>
+
+                        </div>
+
+                        <button type="submit">ログイン</button>
+
+                        <button type="button" id="registerButton">
+                            新規登録
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- 電話番号ログイン -->
+                <div id="phoneLoginArea" hidden>
+
+                    <label for="phoneNumber">電話番号</label>
+
+                    <input
+                        type="tel"
+                        id="phoneNumber"
+                        placeholder="電話番号を入力"
+                        disabled
+                    >
+
+                    <p class="coming-soon">
+                        電話番号認証は現在準備中です。
+                    </p>
+
+                </div>
+
             </div>
 
-            <!-- メールアドレスログイン -->
-            <div id="emailLoginArea">
+            <!-- 新規登録画面 -->
+            <div id="registerScreen" hidden>
 
-                <form id="loginForm">
+                <h2>NEW ACCOUNT</h2>
 
-                    <label for="email">メールアドレス</label>
+                <form id="registerForm">
+
+                    <!-- ユーザー名 -->
+                    <label for="registerUsername">ユーザー名</label>
+
+                    <input
+                        type="text"
+                        id="registerUsername"
+                        placeholder="ユーザー名を入力"
+                        required
+                        maxlength="20"
+                    >
+
+                    <!-- 性別 -->
+                    <label for="registerGender">性別</label>
+
+                    <select id="registerGender" required>
+                        <option value="">性別を選択してください</option>
+                        <option value="男性">男性</option>
+                        <option value="女性">女性</option>
+                    </select>
+
+                    <!-- メールアドレス -->
+                    <label for="registerEmail">メールアドレス</label>
 
                     <input
                         type="email"
-                        id="email"
+                        id="registerEmail"
                         placeholder="メールアドレスを入力"
                         required
                     >
 
-                    <label for="password">パスワード</label>
+                    <!-- パスワード -->
+                    <label for="registerPassword">パスワード</label>
 
-                    <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="パスワードを入力"
+                        required
+                        minlength="6"
+                    >
 
-                        <input
-                            type="password"
-                            id="password"
-                            placeholder="パスワードを入力"
-                            required
-                        >
+                    <button type="submit">
+                        アカウントを作成
+                    </button>
 
-                        <button
-                            type="button"
-                            id="togglePassword"
-                            aria-label="パスワードを表示"
-                        >👁</button>
-
-                    </div>
-
-                    <button type="submit">ログイン</button>
-
-                    <button type="button" id="registerButton">
-                        新規登録
+                    <button type="button" id="backToLoginButton">
+                        ログイン画面に戻る
                     </button>
 
                 </form>
-
-            </div>
-
-            <!-- 電話番号ログイン -->
-            <div id="phoneLoginArea" hidden>
-
-                <label for="phoneNumber">電話番号</label>
-
-                <input
-                    type="tel"
-                    id="phoneNumber"
-                    placeholder="電話番号を入力"
-                    disabled
-                >
-
-                <p class="coming-soon">
-                    電話番号認証は現在準備中です。
-                </p>
 
             </div>
 
@@ -118,8 +174,16 @@
             </div>
 
             <div class="userInfo">
+
+                <p>ユーザー名</p>
+                <p id="userName"></p>
+
+                <p>性別</p>
+                <p id="userGender"></p>
+
                 <p>ログイン中のメールアドレス</p>
                 <p id="userEmail"></p>
+
             </div>
 
             <button type="button" id="logoutButton">
